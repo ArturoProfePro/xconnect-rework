@@ -16,7 +16,12 @@ const globalForPrisma = globalThis as unknown as {
 
 function createPrismaClient() {
   return new PrismaClient({
-    adapter: new PrismaPg({ connectionString: serverEnv.DATABASE_URL }),
+    // Пул намеренно небольшой: при сборке Next запускает много воркеров,
+    // и каждый создаёт свой клиент. Иначе упираемся в max_connections Postgres.
+    adapter: new PrismaPg({
+      connectionString: serverEnv.DATABASE_URL,
+      max: 4,
+    }),
   });
 }
 

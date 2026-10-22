@@ -10,7 +10,7 @@ type ProductImageProps = {
 
 export function ProductImage({ image, name }: ProductImageProps) {
   return (
-    <div className="relative aspect-4/3 overflow-hidden rounded-xl border bg-muted/20">
+    <div className="relative aspect-4/3 overflow-hidden rounded-xl border bg-muted">
       {image ? (
         <Image
           src={image.url}

@@ -65,10 +65,12 @@ test.describe("Каталог", () => {
   test("сортировка меняет порядок и попадает в URL", async ({ page }) => {
     await page.goto("/catalog/switch");
 
-    await page.getByText("Сортировка:").click();
-    await page.getByRole("link", { name: "По названию" }).click();
+    const sortMenu = page.locator("details").filter({ hasText: "Сортировка" }).first();
+    await sortMenu.locator("summary").click();
+    await sortMenu.getByRole("link", { name: "По названию" }).click();
 
-    await expect(page).toHaveURL(/sort=name/);
+    // Маршрут блокирующий: с большим каталогом навигация занимает больше 5 секунд.
+    await page.waitForURL(/sort=name/, { timeout: 30_000 });
 
     const names = await page.locator("article h3").allInnerTexts();
     const sorted = [...names].sort((a, b) => a.localeCompare(b, "ru"));

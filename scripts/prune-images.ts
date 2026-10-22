@@ -25,6 +25,7 @@ const isBlank = async (path: string): Promise<boolean> => {
     const alpha = stats.channels.length === 4 ? stats.channels[3] : null;
 
     if (alpha && alpha.mean === 0) return true;
+    if (alpha && alpha.stdev >= 2) return false;
 
     return stats.channels.slice(0, 3).every((channel) => channel.stdev < 2);
   } catch {

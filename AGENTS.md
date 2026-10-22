@@ -328,9 +328,9 @@ bun run db:studio       # prisma studio
 - shadcn/ui инициализирован, примитивы лежат в `src/shared/ui`, `cn` — в `src/shared/lib/utils.ts`.
 - Дизайн-токены в `src/app/globals.css`: брендовый синий, только светлая тема, oklch.
 - Prisma 7 + PostgreSQL: схема, миграция, seed из `prisma/data/catalog.json`.
-- Каталог собран с xconnect.kz: **125 товаров**, 8 категорий, 4 бренда, 74 характеристики.
-  Реальных фото — 41; у остальных фото-заглушка PrestaShop, они показывают плейсхолдер
-  «Фото по запросу». `bun run scrape` дособерёт остальное (скрипт возобновляемый).
+- Каталог собран с xconnect.kz: **679 товаров**, 10 категорий, 5 брендов, 505 характеристик.
+  У всех товаров есть фото: 679 WebP (~10 МБ), обрезаны и сжаты локально.
+  `bun run scrape` дособирает новое (скрипт возобновляемый, полный обход ~2 часа).
 - Локальный Postgres запускается через `bun run db:up` (embedded, без Docker).
 - Для Docker есть `docker-compose.yaml` (Postgres 17 + приложение) и `Dockerfile`:
   `docker compose up --build`. Сборка идёт при старте контейнера, потому что
@@ -338,5 +338,6 @@ bun run db:studio       # prisma studio
 - Экраны готовы: главная, каталог, категория, товар, поиск, контакты и информационные страницы.
 - SEO: `generateMetadata`, canonical, `sitemap.xml`, `robots.txt`, JSON-LD (Organization, Product, BreadcrumbList).
 - Тесты: Vitest (63 юнит/компонентных) + Playwright (35 e2e, включая axe).
+- Пул Prisma ограничен 4 соединениями: при сборке Next поднимает много воркеров.
 - Git-репозиторий инициализирован.
 - Дальше: дособрать фото, админка заявок, импорт каталога, мультиязычность.

@@ -18,9 +18,10 @@ import sharp from "sharp";
 
 const BASE = "https://xconnect.kz";
 const OUT_JSON = "prisma/data/catalog.json";
+const URLS_CACHE = "prisma/data/product-urls.json";
 const IMG_DIR = "public/products";
 
-const DELAY_MS = Number(process.env.SCRAPE_DELAY ?? 900);
+const DELAY_MS = Number(process.env.SCRAPE_DELAY ?? 1200);
 const MAX_RETRIES = 3;
 const COOLDOWN_MS = Number(process.env.SCRAPE_COOLDOWN ?? 180_000);
 const MAX_COOLDOWNS = 3;
@@ -120,6 +121,17 @@ async function withRetries<T>(label: string, task: () => Promise<T>): Promise<T 
 }
 
 async function collectProductUrls(page: Page): Promise<string[]> {
+  // Список ссылок меняется редко: кэшируем, чтобы не обходить категории заново.
+  try {
+    const cached = JSON.parse(await readFile(URLS_CACHE, "utf8")) as string[];
+    if (cached.length > 0) {
+      log(`ссылки из кэша: ${cached.length}`);
+      return cached;
+    }
+  } catch {
+    // кэша нет — собираем
+  }
+
   const found = new Set<string>();
 
   for (const category of CATEGORIES) {
@@ -154,7 +166,9 @@ async function collectProductUrls(page: Page): Promise<string[]> {
     log(`${category.slug}: ссылок всего ${found.size}`);
   }
 
-  return [...found];
+  const urls = [...found];
+  await writeFile(URLS_CACHE, JSON.stringify(urls, null, 2), "utf8");
+  return urls;
 }
 
 async function scrapeProduct(page: Page, url: string): Promise<ScrapedProduct | null> {
@@ -181,10 +195,17 @@ async function scrapeProduct(page: Page, url: string): Promise<ScrapedProduct | 
         };
       });
 
-      const image =
-        (document.querySelector(".js-qv-product-cover") as HTMLImageElement | null)?.src ??
-        (document.querySelector(".product-cover img") as HTMLImageElement | null)?.src ??
-        null;
+      // Тема грузит обложку лениво: в `src` лежит data-URI заглушка,
+      // а настоящий адрес — в data-original / data-src.
+      const cover =
+        (document.querySelector(".js-qv-product-cover") as HTMLImageElement | null) ??
+        (document.querySelector(".product-cover img") as HTMLImageElement | null);
+
+      const image = cover
+        ? cover.getAttribute("data-original") ??
+          cover.getAttribute("data-src") ??
+          (cover.src?.startsWith("http") ? cover.src : null)
+        : null;
 
       return {
         name: text("h1"),
@@ -229,11 +250,19 @@ async function isUsableImage(buffer: Buffer): Promise<boolean> {
   try {
     const stats = await sharp(buffer).stats();
     const alpha = stats.channels.length === 4 ? stats.channels[3] : null;
+    const rgb = stats.channels.slice(0, 3);
 
+    // Полностью прозрачное полотно — пустышка.
     if (alpha && alpha.mean === 0) return false;
 
-    const rgb = stats.channels.slice(0, 3);
-    if (rgb.every((channel) => channel.stdev < 2)) return false;
+    // У товарных PNG фон прозрачный, а RGB под ним может быть нулевым.
+    // Поэтому вариативность альфы — тоже признак содержимого.
+    if (alpha && alpha.stdev >= 2) {
+      const meta = await sharp(buffer).metadata();
+      return (meta.width ?? 0) >= 120 && (meta.height ?? 0) >= 120;
+    }
+
+    if (!rgb.some((channel) => channel.stdev >= 2)) return false;
 
     const meta = await sharp(buffer).metadata();
     return (meta.width ?? 0) >= 120 && (meta.height ?? 0) >= 120;
@@ -245,8 +274,8 @@ async function isUsableImage(buffer: Buffer): Promise<boolean> {
 async function downloadImage(url: string, slug: string): Promise<string | null> {
   // medium_default существует у всех товаров; large_default часто отдаёт заглушку.
   const candidates = [
-    url,
     url.replace(/-medium_default\//, "-large_default/"),
+    url,
     url.replace(/-medium_default\//, "-home_default/"),
   ];
 
@@ -264,8 +293,8 @@ async function downloadImage(url: string, slug: string): Promise<string | null> 
 
       await sharp(buffer)
         .trim({ threshold: 12 })
-        .resize(900, 900, { fit: "inside", withoutEnlargement: true })
-        .webp({ quality: 85 })
+        .resize(800, 800, { fit: "inside", withoutEnlargement: true })
+        .webp({ quality: 80, effort: 5 })
         .toFile(join(IMG_DIR, filename));
 
       return `/products/${filename}`;
@@ -317,9 +346,10 @@ async function main() {
 
   const existing = await readExisting();
   const products: ScrapedProduct[] = existing?.products ?? [];
-  const known = new Set(products.map((product) => product.slug));
+  const bySlug = new Map(products.map((product) => [product.slug, product]));
 
-  log(`в базе уже ${products.length} товаров`);
+  const withImages = products.filter((product) => product.images.length > 0).length;
+  log(`в базе уже ${products.length} товаров, из них с фото ${withImages}`);
 
   const browser = await chromium.launch();
   const context = await browser.newContext({
@@ -340,8 +370,13 @@ async function main() {
   const urls = await collectProductUrls(page);
   log(`найдено ссылок: ${urls.length}`);
 
-  const queue = urls.filter((url) => !known.has(slugFromUrl(url)));
-  log(`к обработке: ${queue.length}`);
+  // Повторно обрабатываем и те товары, у которых не сохранилось фото:
+  // именно из-за них каталог выглядел пустым.
+  const queue = urls.filter((url) => {
+    const found = bySlug.get(slugFromUrl(url));
+    return !found || found.images.length === 0;
+  });
+  log(`к обработке: ${queue.length} (нет фото или ещё не собраны)`);
 
   let consecutiveFailures = 0;
   let cooldowns = 0;
@@ -375,7 +410,10 @@ async function main() {
     const image = product.images[0] ? await downloadImage(product.images[0], product.slug) : null;
     product.images = image ? [image] : [];
 
-    products.push(product);
+    const index = products.findIndex((item) => item.slug === product.slug);
+    if (index >= 0) products[index] = product;
+    else products.push(product);
+
     await save(products);
 
     if (processed % 10 === 0) log(`добавлено ${processed}, всего ${products.length}`);

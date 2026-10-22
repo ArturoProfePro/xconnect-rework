@@ -26,8 +26,11 @@ test.describe("Страница товара", () => {
     await expect(breadcrumbs).toBeVisible();
     await expect(breadcrumbs.getByRole("link", { name: "Каталог" })).toBeVisible();
 
-    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-    expect(canonical).toContain(url.pathname);
+    // При клиентской навигации Next обновляет метаданные не мгновенно:
+    // сначала в head может быть два canonical. Ждём, пока останется один.
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", new RegExp(`${url.pathname}$`));
 
     const jsonLd = await page
       .locator('script[type="application/ld+json"]')

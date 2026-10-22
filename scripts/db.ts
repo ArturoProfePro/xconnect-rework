@@ -28,6 +28,8 @@ const postgres = new EmbeddedPostgres({
   password: PASSWORD,
   authMethod: "scram-sha-256",
   persistent: true,
+  // Сборка Next открывает соединения из нескольких воркеров сразу.
+  postgresFlags: ["-c", "max_connections=200"],
   onLog: (message) => log(message.trim()),
   onError: (error) => console.error("[db:error]", error),
 });

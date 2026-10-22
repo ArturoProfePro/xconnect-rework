@@ -19,7 +19,7 @@ export function CategoryCard({ category, className }: CategoryCardProps) {
         className,
       )}
     >
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-white">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
         {category.image ? (
           <Image
             src={category.image}

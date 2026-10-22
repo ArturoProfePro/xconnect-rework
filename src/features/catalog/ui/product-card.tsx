@@ -25,7 +25,7 @@ export function ProductCard({ product, className, eager = false }: ProductCardPr
         className,
       )}
     >
-      <Link href={href} className="relative block aspect-4/3 overflow-hidden rounded-lg bg-muted/30">
+      <Link href={href} className="relative block aspect-4/3 overflow-hidden rounded-lg bg-muted">
         {product.image ? (
           <Image
             src={product.image.url}
