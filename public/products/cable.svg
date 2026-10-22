@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Оптический кабель">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e8eef6"/>
+    </linearGradient>
+    <radialGradient id="sheath" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#475569"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1" opacity="0.55">
+    <path d="M0 120H800M0 240H800M0 360H800M0 480H800"/>
+    <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600"/>
+  </g>
+  <ellipse cx="400" cy="465" rx="200" ry="20" fill="#0f172a" opacity="0.10"/>
+  <circle cx="400" cy="290" r="150" fill="url(#sheath)"/>
+  <circle cx="400" cy="290" r="132" fill="#1e293b"/>
+  <circle cx="400" cy="290" r="128" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="10 8" opacity="0.55"/>
+  <g>
+    <circle cx="400" cy="222" r="26" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+    <circle cx="400" cy="222" r="12" fill="#22d3ee" opacity="0.9"/>
+    <circle cx="400" cy="358" r="26" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+    <circle cx="400" cy="358" r="12" fill="#22d3ee" opacity="0.9"/>
+    <circle cx="332" cy="290" r="26" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+    <circle cx="332" cy="290" r="12" fill="#22d3ee" opacity="0.9"/>
+    <circle cx="468" cy="290" r="26" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+    <circle cx="468" cy="290" r="12" fill="#22d3ee" opacity="0.9"/>
+  </g>
+  <circle cx="400" cy="290" r="30" fill="#334155" stroke="#64748b" stroke-width="2"/>
+  <text x="400" y="560" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" fill="#64748b" letter-spacing="6">FIBER CABLE</text>
+</svg>

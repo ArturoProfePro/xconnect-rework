@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Оптический сплиттер">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e8eef6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1" opacity="0.55">
+    <path d="M0 120H800M0 240H800M0 360H800M0 480H800"/>
+    <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600"/>
+  </g>
+  <ellipse cx="400" cy="455" rx="190" ry="20" fill="#0f172a" opacity="0.10"/>
+  <rect x="265" y="205" width="270" height="240" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect x="265" y="205" width="270" height="34" rx="16" fill="#334155"/>
+  <text x="400" y="228" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" fill="#94a3b8">1 x 8 SPLITTER</text>
+  <g fill="#0b1220" stroke="#64748b" stroke-width="2">
+    <rect x="292" y="270" width="34" height="30" rx="4"/>
+    <rect x="340" y="270" width="34" height="30" rx="4"/>
+    <rect x="388" y="270" width="34" height="30" rx="4"/>
+    <rect x="436" y="270" width="34" height="30" rx="4"/>
+    <rect x="292" y="340" width="34" height="30" rx="4"/>
+    <rect x="340" y="340" width="34" height="30" rx="4"/>
+    <rect x="388" y="340" width="34" height="30" rx="4"/>
+    <rect x="436" y="340" width="34" height="30" rx="4"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="300" cy="259" r="3"/><circle cx="348" cy="259" r="3"/>
+    <circle cx="396" cy="259" r="3"/><circle cx="444" cy="259" r="3"/>
+    <circle cx="300" cy="329" r="3"/><circle cx="348" cy="329" r="3"/>
+    <circle cx="396" cy="329" r="3"/><circle cx="444" cy="329" r="3"/>
+  </g>
+  <rect x="480" y="336" width="40" height="38" rx="4" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/>
+  <text x="400" y="555" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" fill="#64748b" letter-spacing="6">SPLITTER</text>
+</svg>

@@ -1,0 +1,148 @@
+// Схема каталога Xconnect.
+// Цен нет намеренно: оригинальный сайт работает в режиме каталога,
+// конверсия идёт через заявку «Запросить цену».
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+enum Availability {
+  IN_STOCK
+  ON_ORDER
+  PREORDER
+}
+
+enum InquiryStatus {
+  NEW
+  IN_PROGRESS
+  DONE
+}
+
+model Category {
+  id          String  @id @default(uuid())
+  slug        String  @unique
+  name        String
+  description String?
+  /// Имя файла иллюстрации в /public/categories
+  image       String?
+  sortOrder   Int     @default(0)
+
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+
+  products Product[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([parentId])
+  @@index([sortOrder])
+}
+
+model Brand {
+  id      String  @id @default(uuid())
+  slug    String  @unique
+  name    String
+  country String?
+
+  products Product[]
+}
+
+model Product {
+  id               String  @id @default(uuid())
+  slug             String  @unique
+  name             String
+  sku              String  @unique
+  shortDescription String?
+  description      String?
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  brandId String?
+  brand   Brand?  @relation(fields: [brandId], references: [id], onDelete: SetNull)
+
+  availability Availability @default(ON_ORDER)
+  /// Срок поставки человеческим языком: «3–5 дней», «под заказ»
+  leadTime     String?
+  isFeatured   Boolean  @default(false)
+
+  images     ProductImage[]
+  attributes ProductAttribute[]
+  inquiries  Inquiry[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([isFeatured])
+}
+
+model ProductImage {
+  id        String  @id @default(uuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  url       String
+  alt       String
+  width     Int
+  height    Int
+  sortOrder Int     @default(0)
+
+  @@index([productId])
+}
+
+/// Справочник характеристик: «Количество портов», «Тип кабеля», «Длина».
+model Attribute {
+  id        String  @id @default(uuid())
+  slug      String  @unique
+  name      String
+  unit      String?
+  sortOrder Int     @default(0)
+
+  values ProductAttribute[]
+
+  @@index([sortOrder])
+}
+
+model ProductAttribute {
+  productId   String
+  attributeId String
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  attribute   Attribute @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+
+  value        String
+  /// Дублирование значения числом — нужно для фильтров по диапазону и сортировки.
+  numericValue Float?
+
+  @@id([productId, attributeId])
+  @@index([attributeId, value])
+}
+
+model Inquiry {
+  id    String  @id @default(uuid())
+  name  String
+  phone String
+  email String?
+
+  message String?
+
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  /// Откуда пришла заявка: страница товара, контакты, шапка.
+  source String?
+
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+
+  @@index([createdAt])
+  @@index([status])
+}

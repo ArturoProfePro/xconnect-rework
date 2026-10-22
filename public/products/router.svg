@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Маршрутизатор">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e8eef6"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1f5f9"/>
+      <stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1" opacity="0.55">
+    <path d="M0 120H800M0 240H800M0 360H800M0 480H800"/>
+    <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600"/>
+  </g>
+  <ellipse cx="400" cy="458" rx="250" ry="22" fill="#0f172a" opacity="0.10"/>
+  <g stroke="#94a3b8" stroke-width="8" stroke-linecap="round">
+    <path d="M600 300V170"/>
+    <path d="M640 300V150"/>
+    <path d="M680 300V180"/>
+  </g>
+  <g fill="#475569">
+    <circle cx="600" cy="164" r="9"/>
+    <circle cx="640" cy="144" r="9"/>
+    <circle cx="680" cy="174" r="9"/>
+  </g>
+  <rect x="185" y="300" width="470" height="130" rx="16" fill="url(#case)" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="185" y="300" width="470" height="22" rx="11" fill="#e2e8f0"/>
+  <g fill="#0b1220" stroke="#94a3b8" stroke-width="2">
+    <rect x="220" y="350" width="54" height="42" rx="5"/>
+    <rect x="284" y="350" width="54" height="42" rx="5"/>
+    <rect x="348" y="350" width="54" height="42" rx="5"/>
+    <rect x="412" y="350" width="54" height="42" rx="5"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="230" cy="336" r="4"/>
+    <circle cx="294" cy="336" r="4"/>
+    <circle cx="358" cy="336" r="4"/>
+    <circle cx="422" cy="336" r="4"/>
+  </g>
+  <rect x="490" y="350" width="54" height="42" rx="5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/>
+  <text x="400" y="560" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" fill="#64748b" letter-spacing="6">ROUTER</text>
+</svg>

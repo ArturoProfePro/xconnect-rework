@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Коммутатор">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e8eef6"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="0.5" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1" opacity="0.55">
+    <path d="M0 120H800M0 240H800M0 360H800M0 480H800"/>
+    <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600"/>
+  </g>
+  <ellipse cx="400" cy="470" rx="290" ry="26" fill="#0f172a" opacity="0.10"/>
+  <rect x="80" y="215" width="640" height="185" rx="14" fill="url(#body)"/>
+  <rect x="80" y="215" width="640" height="16" rx="8" fill="#475569" opacity="0.85"/>
+  <g fill="#0b1220" stroke="#64748b" stroke-width="2">
+    <rect x="110" y="258" width="52" height="38" rx="4"/>
+    <rect x="172" y="258" width="52" height="38" rx="4"/>
+    <rect x="234" y="258" width="52" height="38" rx="4"/>
+    <rect x="296" y="258" width="52" height="38" rx="4"/>
+    <rect x="358" y="258" width="52" height="38" rx="4"/>
+    <rect x="420" y="258" width="52" height="38" rx="4"/>
+    <rect x="482" y="258" width="52" height="38" rx="4"/>
+    <rect x="544" y="258" width="52" height="38" rx="4"/>
+    <rect x="110" y="316" width="52" height="38" rx="4"/>
+    <rect x="172" y="316" width="52" height="38" rx="4"/>
+    <rect x="234" y="316" width="52" height="38" rx="4"/>
+    <rect x="296" y="316" width="52" height="38" rx="4"/>
+    <rect x="358" y="316" width="52" height="38" rx="4"/>
+    <rect x="420" y="316" width="52" height="38" rx="4"/>
+    <rect x="482" y="316" width="52" height="38" rx="4"/>
+    <rect x="544" y="316" width="52" height="38" rx="4"/>
+  </g>
+  <g fill="#22d3ee">
+    <circle cx="130" cy="244" r="4"/><circle cx="192" cy="244" r="4"/>
+    <circle cx="254" cy="244" r="4"/><circle cx="316" cy="244" r="4"/>
+    <circle cx="378" cy="244" r="4"/><circle cx="440" cy="244" r="4"/>
+    <circle cx="502" cy="244" r="4"/><circle cx="564" cy="244" r="4"/>
+  </g>
+  <rect x="620" y="258" width="76" height="96" rx="6" fill="#0b1220" stroke="#64748b" stroke-width="2"/>
+  <path d="M646 284h24M646 300h24M646 316h24M646 332h24" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <text x="400" y="560" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" fill="#64748b" letter-spacing="6">SWITCH</text>
+</svg>
