@@ -38,6 +38,8 @@ bun dev              # http://localhost:3000
 | `bun run build` | прод-сборка |
 | `bun run lint` | eslint |
 | `bun run typecheck` | генерация типов Next + `tsc --noEmit` |
+| `bun run test` | юнит и компонентные тесты (Vitest) |
+| `bun run test:e2e` | e2e-тесты (Playwright + axe) |
 | `bun run db:up` | поднять локальный Postgres |
 | `bun run db:migrate` | миграции Prisma |
 | `bun run db:seed` | пересоздать данные каталога |

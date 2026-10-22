@@ -23,12 +23,11 @@ export const site = {
 export const companyLinks = [
   { href: "/about", label: "О компании" },
   { href: "/services", label: "Услуги" },
-  { href: "/delivery", label: "Доставка и оплата" },
   { href: "/contacts", label: "Контакты" },
 ] as const;
 
 export const infoLinks = [
-  { href: "/delivery", label: "Доставка" },
+  { href: "/delivery", label: "Доставка и оплата" },
   { href: "/warranty", label: "Гарантия" },
   { href: "/privacy", label: "Политика конфиденциальности" },
 ] as const;

@@ -298,8 +298,7 @@ bun run db:seed         # заполнить каталог образцом
 bun run db:studio       # prisma studio
 ```
 
-> Скрипты `test`, `test:e2e`, `db:*` добавляются вместе с соответствующим стеком.
-> Пока их нет — это целевое состояние, а не описание текущего.
+> Все скрипты из списка выше реальны. `test` — Vitest, `test:e2e` — Playwright.
 
 ## 12. Язык
 
@@ -325,8 +324,12 @@ bun run db:studio       # prisma studio
 
 - Инструменты подключены: `next-devtools`, `context7`, `playwright` (см. `opencode.json`).
 - Структура `src/` создана: `app/` перенесён в `src/app`, алиас `@/*` → `./src/*`.
-- shadcn/ui инициализирован, базовый `Button` лежит в `src/shared/ui`, `cn` — в `src/shared/lib/utils.ts`.
-- Токены дизайн-системы заданы в `src/app/globals.css` (светлая/тёмная тема, oklch).
-- Тест-стек **ещё не установлен**.
-- Prisma и схема **ещё не созданы**; `docker-compose.yaml` пустой.
-- Следующий шаг: Prisma-схема + seed → дизайн-токены бренда → три экрана (главная, категория, товар).
+- shadcn/ui инициализирован, примитивы лежат в `src/shared/ui`, `cn` — в `src/shared/lib/utils.ts`.
+- Дизайн-токены в `src/app/globals.css`: брендовый синий, светлая/тёмная тема, oklch.
+- Prisma 7 + PostgreSQL: схема, миграция, seed на 32 товара и 8 категорий.
+- Локальный Postgres запускается через `bun run db:up` (embedded, без Docker).
+- Экраны готовы: главная, каталог, категория, товар, поиск, контакты и информационные страницы.
+- SEO: `generateMetadata`, canonical, `sitemap.xml`, `robots.txt`, JSON-LD (Organization, Product, BreadcrumbList).
+- Тесты: Vitest (63 юнит/компонентных) + Playwright (31 e2e, включая axe).
+- Git-репозиторий инициализирован.
+- Дальше по желанию: админка заявок, импорт каталога, мультиязычность, реальные фото товаров.

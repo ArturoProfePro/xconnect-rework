@@ -141,8 +141,8 @@ export function InquiryForm({ productId, source, className }: InquiryFormProps) 
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Button type="submit" size="lg" disabled={pending}>
+      <div className="space-y-3">
+        <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
           {pending ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
           ) : (
@@ -150,7 +150,7 @@ export function InquiryForm({ productId, source, className }: InquiryFormProps) 
           )}
           {pending ? "Отправляем…" : "Отправить заявку"}
         </Button>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs leading-relaxed text-muted-foreground">
           Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
         </p>
       </div>

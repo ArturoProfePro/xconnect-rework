@@ -102,7 +102,7 @@ export default async function HomePage() {
               src="/products/cable.svg"
               alt="Оптический кабель в разрезе: волокна и центральный силовой элемент"
               fill
-              priority
+              loading="eager"
               sizes="(max-width: 1024px) 100vw, 560px"
               className="object-contain p-8"
             />

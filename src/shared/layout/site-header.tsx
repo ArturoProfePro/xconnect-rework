@@ -29,7 +29,7 @@ export async function SiteHeader() {
               <Mail className="size-3.5" aria-hidden="true" />
               {site.contacts.email}
             </a>
-            <span className="text-muted-foreground/80">{site.contacts.address}</span>
+            <span className="text-muted-foreground">{site.contacts.address}</span>
           </div>
 
           <nav aria-label="Информация" className="flex items-center gap-5">
@@ -55,7 +55,6 @@ export async function SiteHeader() {
           <a
             href={site.contacts.phoneHref}
             className="hidden items-center gap-2 lg:flex"
-            aria-label={`Позвонить: ${site.contacts.phone}`}
           >
             <Phone className="size-4 text-primary" aria-hidden="true" />
             <span className="flex flex-col leading-tight">

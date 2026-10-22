@@ -15,7 +15,7 @@ export function ProductImage({ image, name }: ProductImageProps) {
           src={image.url}
           alt={image.alt || name}
           fill
-          priority
+          loading="eager"
           sizes="(max-width: 1024px) 100vw, 560px"
           className="object-contain p-6"
         />

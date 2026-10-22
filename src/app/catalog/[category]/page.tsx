@@ -24,6 +24,12 @@ export async function generateStaticParams() {
   return slugs.map((category) => ({ category }));
 }
 
+// Страница не может отрендериться без данных категории, поэтому блокирующая:
+// это позволяет отдавать честный 404 на неизвестный slug вместо стриминга со статусом 200.
+export const instant = false;
+
+// Все категории известны на этапе сборки: неизвестный slug должен отдавать 404,
+
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category: slug } = await params;
   const category = await getCategoryBySlug(slug);

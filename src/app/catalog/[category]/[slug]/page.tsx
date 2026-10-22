@@ -28,6 +28,10 @@ export async function generateStaticParams() {
   return getProductPaths();
 }
 
+// Блокирующая страница: нужен корректный 404 для несуществующего товара.
+export const instant = false;
+
+
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
@@ -159,36 +163,36 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           </div>
 
-          <dl className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-            <div className="flex items-start gap-2">
+          <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+            <li className="flex items-start gap-2">
               <Package className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <dt className="text-muted-foreground">Артикул</dt>
-                <dd className="font-mono">{product.sku}</dd>
+                <p className="text-muted-foreground">Артикул</p>
+                <p className="font-mono">{product.sku}</p>
               </div>
-            </div>
-            <div className="flex items-start gap-2">
+            </li>
+            <li className="flex items-start gap-2">
               <Truck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <dt className="text-muted-foreground">Доставка</dt>
-                <dd>Алматы — в день заказа</dd>
+                <p className="text-muted-foreground">Доставка</p>
+                <p>Алматы — в день заказа</p>
               </div>
-            </div>
-            <div className="flex items-start gap-2">
+            </li>
+            <li className="flex items-start gap-2">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <dt className="text-muted-foreground">Гарантия</dt>
-                <dd>Гарантия производителя</dd>
+                <p className="text-muted-foreground">Гарантия</p>
+                <p>Гарантия производителя</p>
               </div>
-            </div>
-            <div className="flex items-start gap-2">
+            </li>
+            <li className="flex items-start gap-2">
               <Package className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <dt className="text-muted-foreground">Наличие</dt>
-                <dd>{availabilityLabel[product.availability]}</dd>
+                <p className="text-muted-foreground">Наличие</p>
+                <p>{availabilityLabel[product.availability]}</p>
               </div>
-            </div>
-          </dl>
+            </li>
+          </ul>
         </div>
       </div>
 

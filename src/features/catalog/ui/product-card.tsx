@@ -54,11 +54,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{product.shortDescription}</p>
       ) : null}
 
-      <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
         <Badge variant={availabilityVariant[product.availability]}>
           {availabilityLabel[product.availability]}
         </Badge>
-        <Button asChild size="sm" variant="outline">
+        <Button asChild size="sm" variant="outline" className="w-full sm:w-auto">
           <Link href={href}>Запросить цену</Link>
         </Button>
       </div>
