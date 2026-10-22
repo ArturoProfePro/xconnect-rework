@@ -332,6 +332,9 @@ bun run db:studio       # prisma studio
   Реальных фото — 41; у остальных фото-заглушка PrestaShop, они показывают плейсхолдер
   «Фото по запросу». `bun run scrape` дособерёт остальное (скрипт возобновляемый).
 - Локальный Postgres запускается через `bun run db:up` (embedded, без Docker).
+- Для Docker есть `docker-compose.yaml` (Postgres 17 + приложение) и `Dockerfile`:
+  `docker compose up --build`. Сборка идёт при старте контейнера, потому что
+  `next build` обращается к базе.
 - Экраны готовы: главная, каталог, категория, товар, поиск, контакты и информационные страницы.
 - SEO: `generateMetadata`, canonical, `sitemap.xml`, `robots.txt`, JSON-LD (Organization, Product, BreadcrumbList).
 - Тесты: Vitest (63 юнит/компонентных) + Playwright (35 e2e, включая axe).

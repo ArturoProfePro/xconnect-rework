@@ -1,0 +1,44 @@
+name: xconnect
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: xconnect
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d xconnect"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    # Чтобы подключаться с хоста (psql, Prisma Studio), раскомментируйте.
+    # Порт 5434, чтобы не конфликтовать с локальным embedded Postgres на 5433.
+    # ports:
+    #   - "127.0.0.1:5434:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: xconnect-app
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/xconnect?schema=public
+      SEED_IF_EMPTY: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

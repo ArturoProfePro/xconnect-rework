@@ -104,6 +104,16 @@ async function main() {
   const raw = await readFile("prisma/data/catalog.json", "utf8");
   const catalog = JSON.parse(raw) as CatalogFile;
 
+  // В Docker сид запускается при старте контейнера. Чтобы не стирать заявки
+  // при каждом перезапуске, заполняем каталог только если он пуст.
+  if (process.env.SEED_IF_EMPTY === "true") {
+    const existing = await prisma.product.count();
+    if (existing > 0) {
+      console.log(`Каталог уже заполнен (${existing} товаров) — сид пропущен.`);
+      return;
+    }
+  }
+
   console.log("Чищу таблицы...");
   await prisma.inquiry.deleteMany();
   await prisma.productAttribute.deleteMany();

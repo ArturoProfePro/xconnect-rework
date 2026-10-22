@@ -1,0 +1,30 @@
+# Зависимости и артефакты сборки не нужны в образе.
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Git и локальные данные
+.git
+.gitignore
+.pgdata
+
+# Секреты и локальное окружение
+.env
+.env.*
+!.env.example
+
+# Артефакты тестов и инструментов
+.playwright-mcp
+test-results
+playwright-report
+blob-report
+coverage
+
+# Документация и конфиги, не влияющие на рантайм
+README.md
+AGENTS.md
+opencode.json
+docker-compose.yaml
+Dockerfile
+.dockerignore
