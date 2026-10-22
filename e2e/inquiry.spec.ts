@@ -22,7 +22,9 @@ test.describe("Заявка «Запросить цену»", () => {
   });
 
   test("успешно отправляет заявку со страницы товара", async ({ page }) => {
-    await page.goto("/catalog/gpon-olt/bdcom-olt-p3310c");
+    await page.goto("/catalog/gpon-olt");
+    await page.locator("article h3 a").first().click();
+    await expect(page).toHaveURL(/\/catalog\/[^/]+\/[^/]+$/);
 
     await page.getByLabel(/Имя/).fill("E2E Тест");
     await page.getByLabel(/Телефон/).fill("+7 700 123 45 67");

@@ -134,9 +134,9 @@ describe("buildFacets", () => {
     ]);
   });
 
-  it("учитывает чужие фильтры при подсчёте", () => {
+  it("скрывает характеристику, если после фильтра осталось одно значение", () => {
     const { specs } = buildFacets(products, filters({ brands: ["huawei"] }));
-    expect(specs[0]?.values).toEqual([{ value: "8", count: 1 }]);
+    expect(specs).toEqual([]);
   });
 });
 

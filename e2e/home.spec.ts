@@ -11,11 +11,14 @@ test.describe("Главная", () => {
     await expect(page.getByRole("heading", { name: "Категории" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Популярные товары" })).toBeVisible();
 
-    // Контент из БД, а не скелетон: карточки товаров реально отрисованы.
-    await expect(page.locator("article").first()).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /GPON OLT BDCOM P3310C/ }).first(),
-    ).toBeVisible();
+    // Контент из БД, а не скелетон.
+    const cards = page.locator("article");
+    await expect(cards.first()).toBeVisible();
+    expect(await cards.count()).toBeGreaterThanOrEqual(4);
+
+    // На витрине только товары с реальными фото.
+    const placeholders = await page.getByText("Фото по запросу").count();
+    expect(placeholders).toBe(0);
   });
 
   test("не пишет ошибок в консоль", async ({ page }) => {
@@ -37,5 +40,13 @@ test.describe("Главная", () => {
     await page.getByRole("link", { name: "Смотреть каталог" }).click();
     await expect(page).toHaveURL(/\/catalog$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Каталог");
+  });
+
+  test("карточка категории ведёт в раздел", async ({ page }) => {
+    await page.goto("/");
+    const categoryCard = page.locator('a[href^="/catalog/"]').filter({ has: page.locator("img") }).first();
+    await categoryCard.click();
+    await expect(page).toHaveURL(/\/catalog\/[^/]+$/);
+    await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
   });
 });

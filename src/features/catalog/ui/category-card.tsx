@@ -15,18 +15,18 @@ export function CategoryCard({ category, className }: CategoryCardProps) {
     <Link
       href={categoryPath(category.slug)}
       className={cn(
-        "group flex flex-col rounded-lg border bg-card p-4 transition-colors hover:border-primary/40",
+        "group flex flex-col rounded-xl border bg-card p-4 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card-hover",
         className,
       )}
     >
-      <div className="relative aspect-square overflow-hidden rounded-md bg-muted/40">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-white">
         {category.image ? (
           <Image
             src={category.image}
             alt={category.name}
             fill
             sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 200px"
-            className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+            className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
           />
         ) : null}
       </div>

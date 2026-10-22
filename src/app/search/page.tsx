@@ -61,8 +61,8 @@ async function SearchResultList({ query }: { query: string }) {
         Найдено: {products.length}
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+        {products.map((product, index) => (
+          <ProductCard key={product.id} product={product} eager={index < 4} />
         ))}
       </div>
     </>

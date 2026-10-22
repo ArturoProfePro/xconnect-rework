@@ -10,9 +10,9 @@ test.describe("Поиск", () => {
   });
 
   test("находит по артикулу", async ({ page }) => {
-    await page.goto("/search?q=P3310C");
+    await page.goto("/search?q=GP1704");
 
-    await expect(page.getByRole("link", { name: /BDCOM P3310C/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /GP1704/ }).first()).toBeVisible();
   });
 
   test("подсказывает, если ничего не найдено", async ({ page }) => {
@@ -30,7 +30,7 @@ test.describe("Поиск", () => {
 
   test("форма поиска в шапке ведёт на страницу результатов", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("searchbox", { name: "Поиск по каталогу" }).fill("кабель");
+    await page.getByRole("searchbox", { name: "Поиск по каталогу" }).fill("OLT");
     await page.getByRole("searchbox", { name: "Поиск по каталогу" }).press("Enter");
 
     await expect(page).toHaveURL(/\/search\?q=/);

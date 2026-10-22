@@ -49,7 +49,7 @@ export function FilterPanel({ facets, filters, basePath }: FilterPanelProps) {
       </div>
 
       {facets.brands.length > 0 ? (
-        <details open={filters.brands.length > 0} className="group border-b py-3">
+        <details {...(filters.brands.length > 0 ? { open: true } : {})} className="group border-b py-3">
           <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium [&::-webkit-details-marker]:hidden">
             Бренд
             <ChevronDown className="size-4 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -81,7 +81,7 @@ export function FilterPanel({ facets, filters, basePath }: FilterPanelProps) {
         return (
           <details
             key={facet.slug}
-            open={activeInFacet.length > 0}
+            {...(activeInFacet.length > 0 ? { open: true } : {})}
             className="group border-b py-3"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium [&::-webkit-details-marker]:hidden">

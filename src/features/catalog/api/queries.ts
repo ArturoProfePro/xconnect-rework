@@ -147,10 +147,12 @@ export async function getFeaturedProducts(limit = 8): Promise<ProductListItem[]>
   cacheLife("hours");
   cacheTag("catalog");
 
+  // На витрину берём только товары с реальными фото: смесь фото и плейсхолдеров
+  // выглядит неаккуратно. Приоритет — отмеченные как популярные.
   const products = await prisma.product.findMany({
-    where: { isFeatured: true },
+    where: { images: { some: {} } },
     select: productListSelect,
-    orderBy: { name: "asc" },
+    orderBy: [{ isFeatured: "desc" }, { name: "asc" }],
     take: limit,
   });
 

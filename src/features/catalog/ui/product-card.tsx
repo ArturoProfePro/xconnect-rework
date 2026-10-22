@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ImageOff } from "lucide-react";
 
 import { productPath } from "@/entities/category";
 import { availabilityLabel, availabilityVariant, type ProductListItem } from "@/entities/product";
@@ -10,30 +11,34 @@ import { cn } from "@/shared/lib/utils";
 type ProductCardProps = {
   product: ProductListItem;
   className?: string;
+  /** Первые карточки в сетке грузим сразу: они попадают в LCP. */
+  eager?: boolean;
 };
 
-export function ProductCard({ product, className }: ProductCardProps) {
+export function ProductCard({ product, className, eager = false }: ProductCardProps) {
   const href = productPath(product.category.slug, product.slug);
 
   return (
     <article
       className={cn(
-        "group flex h-full flex-col rounded-lg border bg-card p-4 transition-colors hover:border-primary/40",
+        "group flex h-full flex-col rounded-xl border bg-card p-4 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-card-hover",
         className,
       )}
     >
-      <Link href={href} className="relative block aspect-4/3 overflow-hidden rounded-md bg-muted/40">
+      <Link href={href} className="relative block aspect-4/3 overflow-hidden rounded-lg bg-muted/30">
         {product.image ? (
           <Image
             src={product.image.url}
             alt={product.image.alt}
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
-            className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+            className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.04]"
           />
         ) : (
-          <span className="absolute inset-0 grid place-items-center text-xs text-muted-foreground">
-            Нет изображения
+          <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground">
+            <ImageOff className="size-8 opacity-40" aria-hidden="true" />
+            <span className="text-[11px] tracking-wide uppercase">Фото по запросу</span>
           </span>
         )}
       </Link>

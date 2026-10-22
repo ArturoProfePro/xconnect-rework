@@ -50,6 +50,13 @@ export default async function HomePage() {
     getCatalogStats(),
   ]);
 
+  const heroImage =
+    categories.find((category) => category.slug === "gpon-olt")?.image ??
+    categories.find((category) => category.slug === "switch")?.image ??
+    categories.find((category) => category.slug === "gpon")?.image ??
+    categories.find((category) => category.image)?.image ??
+    "/products/olt.svg";
+
   const statsItems = [
     { label: "позиций в каталоге", value: stats.products },
     { label: "производителей", value: stats.brands },
@@ -99,8 +106,8 @@ export default async function HomePage() {
 
           <div className="relative aspect-4/3 overflow-hidden rounded-2xl border bg-muted/30">
             <Image
-              src="/products/cable.svg"
-              alt="Оптический кабель в разрезе: волокна и центральный силовой элемент"
+              src={heroImage}
+              alt="Оборудование Xconnect для оптических сетей"
               fill
               loading="eager"
               sizes="(max-width: 1024px) 100vw, 560px"
@@ -147,8 +154,8 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {featured.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {featured.map((product, index) => (
+              <ProductCard key={product.id} product={product} eager={index < 4} />
             ))}
           </div>
         </Container>

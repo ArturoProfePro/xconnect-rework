@@ -1,37 +1,38 @@
 @import "tailwindcss";
 
+/* Тёмная тема не используется: сайт светлый.
+   Вариант объявлен явно, чтобы `dark:`-утилиты из shadcn не срабатывали
+   от системной настройки — они применяются только при наличии класса .dark. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ *
  * Design tokens
- * Светлая тема задаётся в :root, тёмная — через prefers-color-scheme.
- * Класс .dark позволяет переопределить тему вручную (переключатель).
- * Все цвета — в oklch, чтобы держать предсказуемый контраст.
+ * Только светлая тема. Цвета в oklch — предсказуемый контраст (WCAG AA).
  * ------------------------------------------------------------------ */
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.18 0.012 250);
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.18 0.012 250);
 
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.18 0.012 250);
 
   --primary: oklch(0.50 0.145 245);
   --primary-foreground: oklch(0.99 0 0);
 
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.965 0.004 250);
+  --secondary-foreground: oklch(0.24 0.015 250);
 
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.44 0 0);
+  --muted: oklch(0.965 0.004 250);
+  --muted-foreground: oklch(0.44 0.012 250);
 
-  --accent: oklch(0.955 0.02 240);
-  --accent-foreground: oklch(0.32 0.09 240);
+  --accent: oklch(0.955 0.022 245);
+  --accent-foreground: oklch(0.34 0.09 245);
 
   --success: oklch(0.45 0.12 155);
   --success-foreground: oklch(0.99 0 0);
@@ -39,11 +40,11 @@
   --warning: oklch(0.72 0.14 75);
   --warning-foreground: oklch(0.22 0.05 75);
 
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.53 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.912 0.006 240);
-  --input: oklch(0.912 0.006 240);
+  --border: oklch(0.905 0.006 250);
+  --input: oklch(0.9 0.007 250);
   --ring: oklch(0.50 0.145 245);
 
   --chart-1: oklch(0.646 0.222 41.116);
@@ -52,86 +53,13 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
 
-  --footer: oklch(0.21 0.02 250);
-  --footer-foreground: oklch(0.93 0.005 250);
-  --footer-muted: oklch(0.68 0.01 250);
+  --footer: oklch(0.21 0.022 250);
+  --footer-foreground: oklch(0.95 0.004 250);
+  --footer-muted: oklch(0.7 0.012 250);
   --footer-border: oklch(1 0 0 / 12%);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-
-    --primary: oklch(0.72 0.13 240);
-    --primary-foreground: oklch(0.16 0.02 240);
-
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.72 0 0);
-
-    --accent: oklch(0.3 0.04 240);
-    --accent-foreground: oklch(0.92 0.03 240);
-
-    --success: oklch(0.7 0.14 155);
-    --success-foreground: oklch(0.16 0.03 155);
-
-    --warning: oklch(0.78 0.13 75);
-    --warning-foreground: oklch(0.2 0.05 75);
-
-    --destructive: oklch(0.704 0.191 22.216);
-    --destructive-foreground: oklch(0.985 0 0);
-
-    --border: oklch(1 0 0 / 12%);
-    --input: oklch(1 0 0 / 16%);
-    --ring: oklch(0.72 0.13 240);
-  }
-}
-
-/* Явное переопределение темы переключателем. Идёт после media-блока,
-   поэтому выигрывает у системной настройки. */
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-
-  --primary: oklch(0.72 0.13 240);
-  --primary-foreground: oklch(0.16 0.02 240);
-
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.72 0 0);
-
-  --accent: oklch(0.3 0.04 240);
-  --accent-foreground: oklch(0.92 0.03 240);
-
-  --success: oklch(0.7 0.14 155);
-  --success-foreground: oklch(0.16 0.03 155);
-
-  --warning: oklch(0.78 0.13 75);
-  --warning-foreground: oklch(0.2 0.05 75);
-
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.72 0.13 240);
+  --shadow-card: 0 1px 2px oklch(0.2 0.02 250 / 6%), 0 8px 24px oklch(0.2 0.02 250 / 5%);
+  --shadow-card-hover: 0 2px 4px oklch(0.2 0.02 250 / 8%), 0 16px 40px oklch(0.2 0.02 250 / 10%);
 }
 
 @theme inline {
@@ -185,6 +113,9 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -194,8 +125,17 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 }

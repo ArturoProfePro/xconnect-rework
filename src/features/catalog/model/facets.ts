@@ -95,7 +95,10 @@ export function buildSpecFacets(products: ProductListItem[]): SpecFacet[] {
         .map(([value, count]) => ({ value, count }))
         .sort((a, b) => a.value.localeCompare(b.value, "ru", { numeric: true })),
     }))
-    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+    // Характеристика, у которой во всей выборке одно значение, ничего не фильтрует.
+    .filter((facet) => facet.values.length > 1)
+    .sort((a, b) => b.values.length - a.values.length || a.name.localeCompare(b.name, "ru"))
+    .slice(0, 8);
 }
 
 /**

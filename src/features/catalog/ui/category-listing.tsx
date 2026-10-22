@@ -86,8 +86,8 @@ export async function CategoryListing({ category, searchParams }: CategoryListin
 
         {page.items.length > 0 ? (
           <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-3">
-            {page.items.map((product) => (
-              <ProductCard key={product.id} product={product} />
+            {page.items.map((product, index) => (
+              <ProductCard key={product.id} product={product} eager={index < 4} />
             ))}
           </div>
         ) : (

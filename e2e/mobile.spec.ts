@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("Мобильный вьюпорт", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  const pages = ["/", "/catalog/gpon", "/catalog/gpon-olt/bdcom-olt-p3310c", "/contacts"];
+  const pages = ["/", "/catalog/gpon", "/contacts", "/search?q=OLT"];
 
   for (const path of pages) {
     test(`нет горизонтального скролла: ${path}`, async ({ page }) => {
@@ -15,6 +15,17 @@ test.describe("Мобильный вьюпорт", () => {
       expect(overflow).toBe(0);
     });
   }
+
+  test("страница товара не даёт горизонтального скролла", async ({ page }) => {
+    await page.goto("/catalog/gpon");
+    await page.locator("article h3 a").first().click();
+    await expect(page).toHaveURL(/\/catalog\/[^/]+\/[^/]+$/);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  });
 
   test("мобильное меню открывается и закрывается по Escape", async ({ page }) => {
     await page.goto("/");
